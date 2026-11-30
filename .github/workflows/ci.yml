@@ -8,9 +8,11 @@ on:
 
 jobs:
   build:
-    runs-on: ubuntu-latest
+    runs-on: ${{ fromJSON('["self-hosted","linux","x64","ctn-ci-small"]') }}
     steps:
       - uses: actions/checkout@v4
+      - name: Self-hosted runners only (org policy)
+        run: bash .github/scripts/check-self-hosted-runners.sh
       - uses: actions/setup-node@v4
         with:
           node-version: 22
